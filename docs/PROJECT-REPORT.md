@@ -32,6 +32,22 @@ The AI checks photos separately. It first compares the photos without seeing the
 
 Only the manager chooses the final label. The report can show the suggested label as part of the review history. The AI's explanation stays on the review screen.
 
+## Sample output
+
+The app made these from the sample apartment. The full report is available as a [PDF](../reports/maple-court-210.pdf) and as a [web page](../reports/maple-court-210.html).
+
+**Maintenance list, most urgent first**
+
+![Maintenance list with the missing smoke alarm and the loose balcony railing marked urgent at the top](../reports/screenshots/maintenance-list.png)
+
+**Finished report, summary**
+
+![First page of the report with the number of changes, the labels chosen and the urgent items](../reports/screenshots/report-summary.png)
+
+**Finished report, a changed label and photos from both dates**
+
+![Report rows where the manager changed the suggested label from damage to normal wear, followed by before and after photos of a window](../reports/screenshots/report-photos.png)
+
 ## Two difficult cases
 
 ### An unchanged rating with a new note
@@ -102,7 +118,7 @@ The browser tests simulated a phone in Chrome. Testing did not cover a real phon
 
 The sample workbook contains a fictional apartment, tenant and inspection records. The report identifies sample entries and simulated photos.
 
-The four [sample photos](../photos/README.md) show a real kitchen before and during renovation. They come from terri_bateman on Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The sample uses smaller, cropped copies.
+The eight [sample photos](../photos/README.md) show a real kitchen before and during renovation. They come from terri_bateman on Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The sample uses smaller, cropped copies.
 
 ## How to run it
 
