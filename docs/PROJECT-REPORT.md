@@ -60,6 +60,12 @@ The Maintenance screen lists all items the manager labels as maintenance. It als
 
 The most urgent items appear first. Each entry shows the item, room, move-out note, urgency and any move-out photos.
 
+The next screenshots come from the finished sample report, which is a separate run. In that run, the manager changed the cabinet label from damage to maintenance.
+
+![Maintenance list with the missing smoke alarm and the loose balcony railing marked urgent at the top](../reports/screenshots/maintenance-list.png)
+
+The cabinet photo in this list is a stand-in. It does not show the sample apartment.
+
 ### 8. Open the final report
 
 The manager first decides every item that needs review. This includes items with a lower rating and items with a new note that needs a look. The app lists what is left and does not open the final report until everything is done.
@@ -68,7 +74,11 @@ The manager then opens the final report. The "What needs action" list starts wit
 
 The manager can select an item to see its ratings, notes and photos from both dates. The report shows the chosen labels and urgency. The AI's reasons stay on the Review screen.
 
-![Cabinet entry in the final report with both photos, ratings and the damage label](tour/7-report.png)
+![First page of the report with the number of changes, the labels chosen and the urgent items](../reports/screenshots/report-summary.png)
+
+![Report rows where the manager changed the suggested label from damage to normal wear, followed by before and after photos of a window](../reports/screenshots/report-photos.png)
+
+The finished sample report is available as a [PDF](../reports/maple-court-210.pdf) and as a [web page](../reports/maple-court-210.html).
 
 ## Example: from a note to a maintenance request
 
@@ -102,7 +112,7 @@ The AI can be wrong, so the manager reads its response before the report is fina
 
 ## Data and photo sources
 
-The sample apartment is made up. The [stand-in photos](../photos/README.md) by terri_bateman come from Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The cropped photos show a real kitchen during renovation. They do not show the sample apartment.
+The sample apartment is made up. The eight [stand-in photos](../photos/README.md) by terri_bateman come from Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The cropped photos show a real kitchen during renovation. They do not show the sample apartment.
 
 ## How to run it
 
