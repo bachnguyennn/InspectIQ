@@ -9,7 +9,7 @@ It does not decide who pays and does not give legal advice.
 ![Animated walkthrough: record a cabinet on a phone, see what changed, get a suggested label, compare photos, decide, and open the report](docs/tour/walkthrough.gif)
 
 See each step as a still picture in the [picture tour](docs/TOUR.md).
-The [project report](docs/PROJECT-REPORT.md) explains the problem, the test results and the limits.
+The [project report](docs/PROJECT-REPORT.md) follows an inspection from the phone to the maintenance list, and lists future improvements.
 
 ## Run it
 

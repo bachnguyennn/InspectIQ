@@ -2,114 +2,114 @@
 
 ## The problem
 
-A property manager checks an apartment when a tenant moves in and again when the tenant moves out. The manager must compare the two records to find changes.
+When a tenant moves out, the property manager inspects each room and takes photos. The manager compares each item with its condition at move-in, writes notes and prepares maintenance requests.
 
-A rating alone can hide a new problem. A sink can still have a good rating after someone chips its edge.
+Doing all this by hand takes a lot of time. InspectIQ aims to make the work faster.
 
-The age of an item also matters. In the sample apartment, the carpet was nine years old at move-in. At move-out, the note says the carpet has worn thin where people walk. The manager needs both records to assess the wear.
+## Walkthrough
 
-## What the app does
+### 1. Load the move-in record
 
-InspectIQ reads the move-in record from an Excel workbook. It groups items by room.
+The manager loads the move-in record from an Excel file. InspectIQ groups the items by room. Each entry can include the age of the item, its condition rating and a note from the move-in inspection.
 
-During the move-out inspection, the manager uses a phone to record a rating from 1 to 5. The manager can add a note and a photo. If the manager cannot inspect an item, the app requires a reason.
+### 2. Walk through the apartment with a phone
 
-The desktop screen updates when the phone saves an entry. It shows which ratings fell, rose or stayed the same. It also lists items that the app cannot compare.
+The manager opens a room on the phone and checks each item. The manager gives it a rating from 1 (unsafe) to 5 (excellent), types a short note and adds a photo. InspectIQ saves each change automatically.
 
-For each item whose rating fell, the manager can request a suggested label. The choices are normal wear, damage and maintenance. The manager accepts the suggestion or chooses another label.
+In the kitchen, the manager gives the cabinet a rating of 2 and notes that a door is missing.
 
-The manager can then export a single HTML report that opens offline. It includes the records and photos from both dates. It lists urgent items first, followed by other maintenance work.
+![Phone screens showing the rooms and the cabinet rating, note and photo](tour/1-phone.png)
 
-## What code does, what AI does, what a person does
+### 3. See what changed
 
-The code compares the ratings and identifies items that need review. A move-out rating of 1 means unsafe. The code marks the item as urgent unless the manager changes the urgency.
+The Review screen on the computer updates as the manager saves entries on the phone. InspectIQ compares the ratings from both dates. It shows how many items got worse, improved, stayed the same or cannot be compared.
 
-The AI uses the ratings, notes, age of the item and dates to suggest a label and urgency. It gives a reason and identifies the information it used.
+The cabinet went from 4 (good) to 2 (poor). In this screenshot, 18 items got worse, 5 are unchanged, 1 is better and 2 cannot be compared. The cabinet was entered by hand. The other 25 entries are sample data from the workbook.
 
-The code rejects replies that cite empty fields or use numbers it cannot match to the record. After two invalid replies, the manager must choose the label.
+![Review screen showing how many ratings changed](tour/2-changes.png)
 
-The AI checks photos separately. It first compares the photos without seeing the notes. It then checks whether its observations agree with the written record. If the photos and the record do not agree, the app asks the manager to look again.
+### 4. Ask the AI to check the item
 
-Only the manager chooses the final label. The report can show the suggested label as part of the review history. The AI's explanation stays on the review screen.
+For each item with a lower rating, the manager can ask the AI to suggest a label. The choices are normal wear, damage and maintenance.
 
-## Two difficult cases
+The AI uses the ratings, notes, age of the item and inspection dates. It does not use the photos for this suggestion.
 
-### An unchanged rating with a new note
+The AI gives a reason for the label and suggests an urgency of urgent, soon or routine. For the cabinet, it suggests damage.
 
-The sample sink has a rating of 4 at both inspections. The move-out note describes a new 1 cm chip on the edge.
+The AI answers in these screenshots come from the smaller model `qwen3.5:4b`.
 
-The app asks the manager to review the sink. The manager can choose a label or decide that the item needs no label.
+![AI suggestion of damage for the cabinet, with a reason](tour/3-suggestion.png)
 
-### A missing rating
+### 5. Compare the photos
 
-Boxes blocked the bedroom walls at move-in. The move-out note describes three dents and a long scratch.
+The manager selects "Compare photos". The AI compares the move-in and move-out photos before it reads the notes. It describes what it sees. Here, it reports that the white closet doors beside the cabinet are gone. This is a different change from the one in the cabinet note, because the photos are stand-ins.
 
-The app identifies the missing move-in rating and explains why it cannot compare the ratings. It asks the manager to review the note. The AI gives no suggested label.
+The AI then checks its observations against the written record. If it finds a mismatch, the app asks the manager to look again. The AI can miss a mismatch, so the manager also checks the photos.
 
-## How saved work and photos are protected
+![Cabinet photos from both dates and the AI's report that the closet doors beside the cabinet are gone](tour/4-photos.png)
 
-The browser keeps unsaved entries on the device when browser storage is available. It restores them after a refresh and retries failed saves when the connection returns.
+### 6. Accept or change the suggestion
 
-If another device changes the same record first, the manager chooses which version to keep. The server rejects AI replies about an older version.
+The manager reads the AI response and checks it against the notes and photos. The manager can accept the suggested label and urgency or change either one.
 
-A change to a move-out entry clears the suggestion, photo check and decision. Any photo change clears the photo check and the final decision. The suggested label remains because it uses only the written record.
+For the cabinet, the manager confirms damage and an urgency of soon.
 
-The server saves photos as JPEG files without location or device details. The AI runs through Ollama on the same computer. The app rejects models that Ollama identifies as remote.
+### 7. Review the maintenance requests
 
-## Test results
+The Maintenance screen lists all items the manager labels as maintenance. It also lists urgent items, whatever their label.
 
-### Suggested labels
+The most urgent items appear first. Each entry shows the item, room, move-out note, urgency and any move-out photos.
 
-The [recorded results](../evals/results.md) cover 53 fictional items outside the sample workbook. Eight items allow more than one label. One person chose the expected labels. A failed reply counts as wrong.
+### 8. Open the final report
 
-| Measure | gemma4:12b | qwen3.5:9b |
-|---|---:|---:|
-| Correct label | 53 of 53 | 51 of 53 |
-| Incorrectly called damage | 0 | 0 |
-| Correct urgency | 51 of 53 | 50 of 53 |
-| Acknowledged an unknown cause | 5 of 9 | 8 of 9 |
-| Needed a second attempt | 1 | 6 |
-| Failed | 0 | 1 |
-| Median time | 3.6 seconds | 4.2 seconds |
+The manager first decides every item that needs review. This includes items with a lower rating and items with a new note that needs a look. The app lists what is left and does not open the final report until everything is done.
 
-Gemma marked a cracked mirror as routine. The expected urgency was urgent or soon.
+The manager then opens the final report. The "What needs action" list starts with urgent items, followed by other maintenance requests.
 
-Qwen called a seized garbage disposal motor normal wear. The expected label was maintenance. It also gave no usable answer for a running toilet after two attempts.
+The manager can select an item to see its ratings, notes and photos from both dates. The report shows the chosen labels and urgency. The AI's reasons stay on the Review screen.
 
-### Photo checks
+![Cabinet entry in the final report with both photos, ratings and the damage label](tour/7-report.png)
 
-The tests used five versions of each of 15 photo pairs. Small changes to cropping or JPEG quality sometimes changed the result.
+## Example: from a note to a maintenance request
 
-| Photo checks with qwen3.5:9b | Correct outcome | Checks with a false claim |
-|---|---:|---:|
-| All checks | 59 of 75 | 3 of 75 |
-| Pairs used for tuning | 39 of 55 | 3 of 55 |
-| Four easy pairs outside tuning | 20 of 20 | 0 of 20 |
+The kitchen tap in [the sample workbook](../data/sample-data.xlsx) is a made-up record. Its rating fell from 4 at move-in to 2 at move-out. The move-out note reads "Slow drip from a worn washer".
 
-For one pair, a cupboard was removed. In all five versions, Qwen answered that it could not compare the photos. For another pair, it twice reported a change to an open closet that had not changed.
+The sample tap has no photo. A manager would add one during a real walkthrough.
 
-The median check took 10.8 seconds. The longest took 25.9 seconds.
+The app asked `qwen3.5:9b` about this record on December 29, 2026. It suggested maintenance with an urgency of soon, and saved this reason:
 
-## Limits and what was not tested
+> The tap is 14 years old at move-out and the note describes a drip caused by a worn washer. This indicates a part that has failed due to age and time rather than a sudden act of misuse.
 
-InspectIQ holds one inspection at a time. It has no sign-in. Anyone on the same network can open the app when network sharing is active.
+The manager reads this response. If the manager confirms the label, the tap appears on the Maintenance screen and under "What needs action" in the report. Answers can differ between runs.
 
-The photo tests checked which part changed, without checking every detail of the description.
+![Review screen for the kitchen tap, with the AI suggestion of maintenance and its reason](tour/8-tap.png)
 
-The browser tests simulated a phone in Chrome. Testing did not cover a real phone, iPhone HEIC photos, Safari, Firefox, a screen reader, Mac or Linux.
+## Speed
+
+In [our tests](../evals/results.md) on one computer with a graphics card, the default AI model took a median of 4.2 seconds to suggest a label and 10.8 seconds to compare photos. These times measure AI response time only.
+
+## Future improvements
+
+InspectIQ does not have these features yet. A future version could:
+
+- Draft the move-out note from a photo.
+- Recommend local contractors based on the building's location and the manager's existing contacts.
+- Let the manager send a maintenance request to a contractor and schedule the work from the app.
+
+## Limits
+
+The AI can be wrong, so the manager reads its response before the report is final. InspectIQ does not send maintenance requests to anyone. We tested the app in Chrome on Windows but have not tested it on a real phone.
 
 ## Data and photo sources
 
-The sample workbook contains a fictional apartment, tenant and inspection records. The report identifies sample entries and simulated photos.
-
-The four [sample photos](../photos/README.md) show a real kitchen before and during renovation. They come from terri_bateman on Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The sample uses smaller, cropped copies.
+The sample apartment is made up. The [stand-in photos](../photos/README.md) by terri_bateman come from Wikimedia Commons under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). The cropped photos show a real kitchen during renovation. They do not show the sample apartment.
 
 ## How to run it
 
-Use Node.js 24 or version 26 or later.
+Use Node.js 24 or version 26 or newer.
 
 1. Run `npm install`.
 2. Run `npm start`.
 3. Open <http://localhost:5180> and choose the sample apartment.
 
-See the [README](../README.md) for phone access and optional AI setup.
+See the [README](../README.md) for phone access and AI setup.
